@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>डॉ. प्रमोद कुमार राय (डॉ. पी.के. राय) | पूर्व विधायक आधिकारिक पोर्टल</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts for Hindi (Noto Sans Devanagari) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans Devanagari', 'sans-serif'],
+          },
+          colors: {
+            sp: {
+              red: '#E11D48',      /* Samajwadi Red */
+              green: '#16A34A',    /* Samajwadi Green */
+              redDark: '#BE123C',
+              greenDark: '#15803D'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .sp-flag-gradient {
+      background: linear-gradient(90deg, #E11D48 50%, #16A34A 50%);
+    }
+    .sp-flag-badge {
+      background: linear-gradient(135deg, #E11D48 0%, #E11D48 50%, #16A34A 50%, #16A34A 100%);
+    }
+    .header-shadow {
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.12);
+    }
+    a, button {
+      touch-action: manipulation;
+    }
+    html {
+      scroll-padding-top: 100px;
+    }
+    @media (min-width: 640px) {
+      html {
+        scroll-padding-top: 115px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-sp-red selection:text-white pt-24 sm:pt-28 relative">
+
+  <!-- GLOBAL LOADER SCREEN -->
+  <div id="globalLoader" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[1200] hidden flex-col items-center justify-center text-white transition-opacity duration-300">
+    <div class="relative w-16 h-16 sm:w-20 sm:h-20 mb-4">
+      <div class="w-full h-full border-4 border-slate-700 border-t-sp-red border-r-sp-green rounded-full animate-spin"></div>
+    </div>
+    <h3 id="loaderText" class="text-base sm:text-xl font-bold tracking-wide text-white">रीडायरेक्ट किया जा रहा है...</h3>
+    <p class="text-xs text-slate-400 mt-1" data-hi="कृपया प्रतीक्षा करें" data-en="Please wait...">कृपया प्रतीक्षा करें</p>
+  </div>
+
+  <!-- FLOATING CHAT / MESSAGE ICON -->
+  <div id="chatWidgetContainer" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[950] flex flex-col items-end">
+    <button id="chatWidgetToggle" aria-label="Open Grievance Form" class="relative w-14 h-14 sm:w-16 sm:h-16 bg-sp-red hover:bg-sp-redDark active:scale-95 text-white rounded-full shadow-2xl flex items-center justify-center text-2xl sm:text-3xl transition-all duration-300 border-2 border-white cursor-pointer">
+      <span id="chatWidgetIcon">💬</span>
+      <span id="chatWidgetBadge" class="absolute -top-1 -right-1 bg-amber-400 text-slate-950 font-black text-[11px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-slate-900 shadow">1</span>
+    </button>
+  </div>
+
+  <!-- INTERACTIVE POPUP MODAL -->
+  <div id="chatFormModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[1100] hidden flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl p-5 sm:p-8 max-w-lg w-full text-white shadow-2xl relative my-auto">
+      
+      <button id="closeChatModal" class="absolute top-4 right-4 text-slate-400 hover:text-white text-2xl font-bold cursor-pointer p-1">&times;</button>
+
+      <div class="text-center mb-5">
+        <div class="w-14 h-14 rounded-full mx-auto mb-2 p-[2px] bg-white shadow overflow-hidden">
+          <img src="https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_1569.jpeg/:/rs=w:356,h:200,cg:true,m/cr=w:356,h:200/qt=q:95" class="w-full h-full object-cover object-top rounded-full" alt="Dr. P.K. Rai" />
+        </div>
+        <span class="text-sp-green font-bold text-[10px] uppercase tracking-wider bg-green-950 px-3 py-1 rounded-full border border-green-800">जन-सुनवाई एवं शिकायत पोर्टल</span>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-2" data-hi="डॉ. पी.के. राय को सीधे संदेश भेजें" data-en="Send Message Directly to Dr. P.K. Rai">डॉ. पी.के. राय को सीधे संदेश भेजें</h3>
+        <p class="text-xs text-slate-400 mt-1" data-hi="फॉर्म भरकर Submit करें, सीधे Gmail के माध्यम से संदेश पहुंच जाएगा।" data-en="Fill out the form and submit to send via Gmail.">फॉर्म भरकर Submit करें, सीधे Gmail के माध्यम से संदेश पहुंच जाएगा।</p>
+      </div>
+
+      <form id="popupGrievanceForm" class="space-y-3.5 text-left">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-hi="आपका पूरा नाम *" data-en="Your Full Name *">आपका पूरा नाम *</label>
+          <input type="text" id="popupUserName" required placeholder="अपना नाम दर्ज करें" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-sp-red" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-hi="मोबाइल नंबर *" data-en="Mobile Number *">मोबाइल नंबर *</label>
+            <input type="tel" id="popupUserPhone" required placeholder="10 अंकों का फोन नंबर" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-sp-red" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-hi="ग्राम / वार्ड / पता *" data-en="Address *">ग्राम / वार्ड / पता *</label>
+            <input type="text" id="popupUserAddress" required placeholder="अपना पता लिखें" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-sp-red" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-hi="अपनी समस्या या सुझाव *" data-en="Your Problem / Message *">अपनी समस्या या सुझाव *</label>
+          <textarea id="popupUserProblem" rows="3" required placeholder="अपनी समस्या यहाँ विस्तार से लिखें..." class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-sp-red"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 bg-sp-red hover:bg-sp-redDark active:scale-95 text-white font-extrabold rounded-xl transition-all uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer shadow-lg">
+          <span>🚀</span>
+          <span data-hi="Gmail पर भेजें (Send Message)" data-en="Send Message via Gmail">Gmail पर भेजें (Send Message)</span>
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- FIXED TOP NAVIGATION BAR -->
+  <div class="fixed top-0 left-0 w-full z-[99] bg-white">
+    <div class="sp-flag-gradient h-2 w-full shadow-md"></div>
+
+    <header class="bg-white border-b border-slate-200 header-shadow">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16 sm:h-20 gap-1 sm:gap-4">
+          
+          <!-- Logo & Name (One Line Optimized & Fixed Subtitles) -->
+          <a href="#home" class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div class="relative w-9 h-9 sm:w-13 sm:h-13 rounded-full p-[2px] sp-flag-badge shadow shrink-0">
+              <div class="w-full h-full rounded-full overflow-hidden bg-white">
+                <img src="https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_1569.jpeg/:/rs=w:356,h:200,cg:true,m/cr=w:356,h:200/qt=q:95" class="w-full h-full object-cover object-top" alt="Dr. P.K. Rai" />
+              </div>
+            </div>
+            <div>
+              <div class="text-sm sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-none whitespace-nowrap">
+                डॉ. पी.के. <span class="text-sp-red">राय</span>
+              </div>
+              <div class="flex items-center gap-1 mt-0.5 whitespace-nowrap">
+                <span class="text-[7.5px] sm:text-[10px] font-bold text-sp-greenDark bg-green-50 px-1 py-0.5 rounded border border-green-200 uppercase" data-hi="समाजवादी पार्टी" data-en="Samajwadi Party">समाजवादी पार्टी</span>
+                <span class="text-[7.5px] sm:text-[10px] font-bold text-slate-600 uppercase" data-hi="पूर्व मंत्री / पूर्व विधायक" data-en="Ex-Minister / Ex-MLA">पूर्व मंत्री / पूर्व विधायक</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Desktop Navigation -->
+          <nav class="hidden lg:flex space-x-5 text-sm font-bold text-slate-700 shrink-0">
+            <a href="#home" class="hover:text-sp-red transition-colors py-1 border-b-2 border-transparent hover:border-sp-red" data-hi="होम" data-en="Home">होम</a>
+            <a href="#about" class="hover:text-sp-red transition-colors py-1 border-b-2 border-transparent hover:border-sp-red" data-hi="जीवन परिचय" data-en="Biography">जीवन परिचय</a>
+            <a href="#political" class="hover:text-sp-red transition-colors py-1 border-b-2 border-transparent hover:border-sp-red" data-hi="राजनीतिक सफ़र" data-en="Political Journey">राजनीतिक सफ़र</a>
+            <a href="#initiatives" class="hover:text-sp-red transition-colors py-1 border-b-2 border-transparent hover:border-sp-red" data-hi="विकास कार्य" data-en="Initiatives">विकास कार्य</a>
+            <button id="openPhotosPageBtnNav" class="hover:text-sp-red transition-colors py-1 border-b-2 border-transparent hover:border-sp-red cursor-pointer flex items-center gap-1 text-amber-600 font-extrabold" data-hi="📷 Photos (चित्र)" data-en="📷 Photos (Gallery)">
+              📷 Photos (चित्र)
+            </button>
+            <a href="https://www.facebook.com/share/1DgviYM3FA/" class="fb-external-link hover:text-sp-red transition-colors py-1 border-b-2 border-transparent hover:border-sp-red text-blue-600 font-extrabold" data-hi="फेसबुक ↗" data-en="Facebook ↗">फेसबुक ↗</a>
+            <a href="#contact" class="hover:text-sp-red transition-colors py-1 border-b-2 border-transparent hover:border-sp-red" data-hi="जन-सुनवाई" data-en="Grievance">जन-सुनवाई</a>
+          </nav>
+
+          <!-- Desktop Right Controls -->
+          <div class="hidden lg:flex items-center space-x-3 shrink-0">
+            <button id="langToggle" class="px-3 py-1.5 text-xs font-bold text-slate-800 bg-amber-100 hover:bg-amber-200 border border-amber-300 rounded-full transition-all cursor-pointer shadow-sm">
+              🌐 <span id="langLabel">English</span>
+            </button>
+
+            <a href="tel:+919415905658" class="px-4 py-2 text-xs font-bold text-white bg-sp-red hover:bg-sp-redDark rounded-full transition-all shadow-md uppercase tracking-wider" data-hi="📞 कॉल करें" data-en="📞 Call Now">
+              📞 कॉल करें
+            </a>
+          </div>
+
+          <!-- Mobile Right Controls (One Line) -->
+          <div class="flex items-center space-x-1.5 lg:hidden shrink-0">
+            <button id="langToggleMobile" class="px-2 py-1 text-[11px] font-bold text-slate-800 bg-amber-100 border border-amber-300 rounded-full whitespace-nowrap">
+              🌐 <span id="langLabelMobile">English</span>
+            </button>
+            <button id="menuToggle" class="text-slate-900 text-xl focus:outline-none p-1.5 rounded-lg bg-slate-100 border border-slate-200 active:bg-slate-200 transition-all cursor-pointer">
+              ☰
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobileMenu" class="hidden lg:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 pt-2 pb-6 space-y-2 font-semibold shadow-2xl max-h-[80vh] overflow-y-auto">
+        <a href="#home" class="mobile-link block w-full py-3 px-4 text-slate-800 active:bg-red-50 rounded-xl border-b border-slate-100" data-hi="🏠 होम" data-en="🏠 Home">🏠 होम</a>
+        <a href="#about" class="mobile-link block w-full py-3 px-4 text-slate-800 active:bg-red-50 rounded-xl border-b border-slate-100" data-hi="👤 जीवन परिचय" data-en="👤 Biography">👤 जीवन परिचय</a>
+        <a href="#political" class="mobile-link block w-full py-3 px-4 text-slate-800 active:bg-red-50 rounded-xl border-b border-slate-100" data-hi="🚩 राजनीतिक सफ़र" data-en="🚩 Political Journey">🚩 राजनीतिक सफ़र</a>
+        <a href="#initiatives" class="mobile-link block w-full py-3 px-4 text-slate-800 active:bg-red-50 rounded-xl border-b border-slate-100" data-hi="🏛️ विकास कार्य" data-en="🏛️ Initiatives">🏛️ विकास कार्य</a>
+        <button id="openPhotosPageBtnMobile" class="mobile-link block w-full text-left py-3 px-4 text-amber-600 font-extrabold active:bg-amber-50 rounded-xl border-b border-slate-100" data-hi="📷 Photos (चित्र गैलरी पेज)" data-en="📷 Photos (Gallery Page)">📷 Photos (चित्र गैलरी पेज)</button>
+        <a href="https://www.facebook.com/share/1DgviYM3FA/" class="fb-external-link mobile-link block w-full py-3 px-4 text-blue-600 font-bold active:bg-blue-50 rounded-xl border-b border-slate-100" data-hi="🌐 फेसबुक पेज पर जाएं ↗" data-en="🌐 Go to Facebook Page ↗">🌐 फेसबुक पेज पर जाएं ↗</a>
+        <a href="#contact" class="mobile-link block w-full py-3.5 px-4 bg-sp-red text-white text-center font-extrabold active:bg-sp-redDark rounded-xl shadow-md mt-2" data-hi="📩 जन-सुनवाई फॉर्म" data-en="📩 Public Grievance Form">📩 जन-सुनवाई फॉर्म</a>
+      </div>
+    </header>
+
+  </div>
+
+  <!-- Hero Banner (Photo Top & Fully Responsive without cutting) -->
+  <section id="home" class="relative py-8 sm:py-16 bg-gradient-to-br from-red-50 via-white to-green-50 border-b border-slate-200 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+        
+        <!-- Photo on Top for Mobile/Desktop Responsiveness -->
+        <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+          <div class="relative w-full max-w-[240px] sm:max-w-xs">
+            <div class="absolute -inset-2 sp-flag-gradient rounded-3xl blur opacity-30"></div>
+            <div class="relative bg-white p-2.5 rounded-3xl shadow-2xl border border-slate-200">
+              <div class="rounded-2xl overflow-hidden bg-slate-900 h-[280px] sm:h-[360px] flex items-center justify-center">
+                <img src="https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/FB_IMG_1644498562338%5B1%5D.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:720,h:721,cg:true" class="w-full h-full object-contain object-center" alt="Dr. P.K. Rai" />
+              </div>
+              <div class="p-2 text-center">
+                <h3 class="font-extrabold text-slate-900 text-xs sm:text-sm">डा० प्रमोद कुमार राय</h3>
+                <p class="text-[10px] sm:text-xs text-sp-red font-bold uppercase mt-0.5" data-hi="पूर्व विधायक - तमकुहीराज (कुशीनगर)" data-en="Ex-MLA - Tamkuhi Raj (Kushinagar)">पूर्व विधायक - तमकुहीराज (कुशीनगर)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Content Below/Aside Photo -->
+        <div class="lg:col-span-7 space-y-4 text-center lg:text-left order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white border border-slate-200 rounded-full shadow-sm max-w-full">
+            <span class="w-2.5 h-2.5 rounded-full bg-sp-red shrink-0"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-sp-green shrink-0"></span>
+            <span class="text-[11px] sm:text-xs font-bold text-slate-800 uppercase tracking-wider truncate" data-hi="समाजवादी पार्टी — तमकुहीराज (कुशीनगर)" data-en="Samajwadi Party — Tamkuhi Raj (Kushinagar)">
+              समाजवादी पार्टी — तमकुहीराज (कुशीनगर)
+            </span>
+          </div>
+          
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            डा० प्रमोद कुमार राय <br/><span class="text-sp-red text-2xl sm:text-4xl lg:text-5xl">(डॉ० पी०के० राय)</span>
+          </h1>
+
+          <div class="p-3 bg-white/90 border-l-4 border-sp-green rounded-r-2xl shadow-sm text-slate-700 italic text-xs sm:text-base font-medium" data-hi="&quot;सलाहकार / पूर्व मंत्री उत्तरप्रदेश सरकार, विधायक  (2002 - 2012) 331, तमकुहीराज विधानसभा, कुशीनगर।&quot;" data-en="&quot;Advisor / Former Minister, Government of Uttar Pradesh, MLA (2002 - 2012) 331, Tamkuhiraj Assembly Constituency, Kushinagar.&quot;">
+            "सलाहकार / पूर्व मंत्री उत्तरप्रदेश सरकार, विधायक  (2002 - 2012) 331, तमकुहीराज विधानसभा, कुशीनगर"
+          </div>
+
+          <p class="text-xs sm:text-base text-slate-600 font-semibold leading-relaxed" data-hi="वरिष्ठ ई०एन०टी० सर्जन | पूर्व प्रोफेसर, बी०आर०डी० मेडिकल कॉलेज, गोरखपुर | प्रदेश संरक्षक, P.M.S. एसोसिएशन उ०प्र०" data-en="Senior ENT Surgeon | Ex-Professor, BRD Medical College, Gorakhpur | State Patron, P.M.S. Association U.P.">
+            वरिष्ठ ई०एन०टी० सर्जन | पूर्व प्रोफेसर, बी०आर०डी० मेडिकल कॉलेज, गोरखपुर | प्रदेश संरक्षक, P.M.S. एसोसिएशन उ०प्र०
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BIOGRAPHY SECTION -->
+  <section id="about" class="py-12 sm:py-24 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+        <span class="text-sp-red font-extrabold text-[11px] sm:text-xs uppercase tracking-wider bg-red-100 px-3.5 py-1.5 rounded-full border border-red-200 shadow-sm" data-hi="संक्षिप्त परिचय एवं पारिवारिक पृष्ठ भूमि" data-en="Short Biography & Family Background">
+          संक्षिप्त परिचय एवं पारिवारिक पृष्ठ भूमि
+        </span>
+        <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mt-3 leading-tight">
+          डा० प्रमोद कुमार राय <span class="text-sp-red">(डॉ० पी०के० राय)</span>
+        </h2>
+        <p class="text-slate-600 text-xs sm:text-base mt-2 font-medium" data-hi="उम्र: 73 वर्ष | स्वतंत्रता संग्राम सेनानी परिवार | पूर्व विधायक तमकुहीराज" data-en="Age: 73 Years | Freedom Fighter Family | Ex-MLA Tamkuhi Raj">
+          उम्र: 73 वर्ष | स्वतंत्रता संग्राम सेनानी परिवार | पूर्व विधायक तमकुहीराज
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <div class="relative">
+            <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-900 flex items-center justify-center">
+              <img src="https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/20220103_115004.jpg/:/rs=w:2320,h:1044" class="w-full object-contain h-[260px] sm:h-[380px]" alt="Biography Image" />
+            </div>
+            
+            <div class="absolute -bottom-4 right-2 sm:-bottom-6 sm:-right-6 bg-slate-900 text-white p-3.5 sm:p-5 rounded-2xl shadow-xl border-2 border-slate-700 max-w-[240px] sm:max-w-xs z-10">
+              <p class="text-xs sm:text-sm font-extrabold text-sp-green" data-hi="🇮🇳 स्वतंत्रता संग्राम सेनानी परिवार" data-en="🇮🇳 Freedom Fighter Family">🇮🇳 स्वतंत्रता संग्राम सेनानी परिवार</p>
+              <p class="text-[11px] sm:text-xs text-slate-300 mt-0.5" data-hi="पिता: स्व० श्री परमानन्द राय" data-en="Father: Late Shri Parmanand Rai">पिता: स्व० श्री परमानन्द राय</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3.5 pt-8 sm:pt-6 text-xs sm:text-sm">
+            <p data-hi="<strong>नाम:</strong> डा0 प्रमोद कुमार राय (डॉ० पी०के० राय)" data-en="<strong>Name:</strong> Dr. Pramod Kumar Rai (Dr. P.K. Rai)"><strong>नाम:</strong> डा0 प्रमोद कुमार राय (डॉ० पी०के० राय)</p>
+            <p data-hi="<strong>पिता:</strong> स्व श्री परमानन्द राय ('स्वतंत्रता संग्राम सेनानी')" data-en="<strong>Father:</strong> Late Shri Parmanand Rai ('Freedom Fighter')"><strong>पिता:</strong> स्व श्री परमानन्द राय ('स्वतंत्रता संग्राम सेनानी')</p>
+            <p data-hi="<strong>माता-पिता:</strong> दोनों स्वतन्त्रता संग्राम सेनानी एवं बिहार में 35-40 वर्षों तक सदस्य विधान-सभा व विधान परिषद रहे।" data-en="<strong>Parents:</strong> Both Freedom Fighters and served 35-40 years as Legislative Assembly & Council members in Bihar."><strong>माता-पिता:</strong> दोनों स्वतन्त्रता संग्राम सेनानी एवं बिहार में 35-40 वर्षों तक सदस्य विधान-सभा व विधान परिषद रहे।</p>
+            <p data-hi="<strong>जन्म स्थान:</strong> ग्राम-पटखौली, पोस्ट-फाजिलनगर, जनपद-कुशीनगर(उ०प्र०)" data-en="<strong>Birth Place:</strong> Village Patkhauli, Post Fazilnagar, Kushinagar (U.P.)"><strong>जन्म स्थान:</strong> ग्राम-पटखौली, पोस्ट-फाजिलनगर, जनपद-कुशीनगर(उ०प्र०)</p>
+            <p data-hi="<strong>पत्नी:</strong> डॉ० श्रीमती नीला राय शर्मा, (एम०एस०) पूर्व प्रोफेसर बी०आर०डी० मेडिकल कॉलेज, गोरखपुर" data-en="<strong>Spouse:</strong> Dr. Mrs. Neela Rai Sharma, (M.S.) Ex-Professor BRD Medical College Gorakhpur"><strong>पत्नी:</strong> डॉ० श्रीमती नीला राय शर्मा, (एम०एस०) पूर्व प्रोफेसर बी०आर०डी० मेडिकल कॉलेज, गोरखपुर</p>
+            <p data-hi="<strong>पत्राचार का पता:</strong> गोरखपुर नर्सिंग होम, कसया रोड, पैडलेगंज, गोरखपुर (273001)" data-en="<strong>Address:</strong> Gorakhpur Nursing Home, Kasia Road, Padleganj, Gorakhpur (273001)"><strong>पत्राचार का पता:</strong> गोरखपुर नर्सिंग होम, कसया रोड, पैडलेगंज, गोरखपुर (273001)</p>
+            
+            <div class="pt-2 border-t border-slate-100">
+              <p class="font-bold text-slate-900 mb-1" data-hi="संतान विवरण:-" data-en="Children Details:-">संतान विवरण:-</p>
+              <p class="text-slate-700" data-hi="<strong>1. डॉ० प्रियंका राय:</strong> प्रोफेसर सर्जरी, डॉ० राम मनोहर लोहिया इंस्टिट्यूट ऑफ़ मेडिकल साइंसेस, लखनऊ" data-en="<strong>1. Dr. Priyanka Rai:</strong> Professor Surgery, RMLIMS Lucknow"><strong>1. डॉ० प्रियंका राय:</strong> प्रोफेसर सर्जरी, डॉ० राम मनोहर लोहिया इंस्टिट्यूट ऑफ़ मेडिकल साइंसेस, लखनऊ</p>
+              <p class="text-slate-700 mt-1" data-hi="<strong>2. अनुपमा राय (इंजीनियर):</strong> पी०जी० जर्नलिज्म एवं मास कम्युनिकेशन" data-en="<strong>2. Anupama Rai (Engineer):</strong> PG Journalism & Mass Communication"><strong>2. अनुपमा राय (इंजीनियर):</strong> पी०जी० जर्नलिज्म एवं मास कम्युनिकेशन</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 border-l-4 border-sp-red pl-3 flex items-center gap-2">
+              <span>🎓</span>
+              <span data-hi="शिक्षा एवं सरकारी सेवाएं (Medical Career)" data-en="Education & Govt Medical Services">शिक्षा एवं सरकारी सेवाएं (Medical Career)</span>
+            </h3>
+            <p class="text-xs sm:text-base text-slate-700 leading-relaxed" data-hi="<strong>शैक्षिक योग्यता:</strong> एम०बी०बी०एस० LLRM मेरठ, डी०एल०ओ० नाक, कान, गला रोग विशेषज्ञ KGMC लखनऊ।" data-en="<strong>Educational Qualification:</strong> M.B.B.S. LLRM Meerut, D.L.O. ENT Specialist KGMC Lucknow.">
+              <strong>शैक्षिक योग्यता:</strong> एम०बी०बी०एस० LLRM मेरठ, डी०एल०ओ० नाक, कान, गला रोग विशेषज्ञ KGMC लखनऊ।
+            </p>
+            <p class="text-xs sm:text-base text-slate-700 leading-relaxed" data-hi="<strong>सरकारी सेवा (1974 से 1996):</strong> पी०एम०एस० प्रान्तीय चिकित्सा सेवा के अंतर्गत PHC परतावल, CHC तमकुहीराज, ई०एन०टी० सर्जन गोरखपुर सदर अस्पताल, बलरामपुर अस्पताल लखनऊ एवं प्रोफेसर BRD मेडिकल कॉलेज गोरखपुर में सेवाएं दीं।" data-en="<strong>Govt Service (1974 to 1996):</strong> Served under PMS at PHC Partawal, CHC Tamkuhi Raj, Gorakhpur Sadar Hospital, Balrampur Hospital Lucknow & Professor at BRD Medical College Gorakhpur.">
+              <strong>सरकारी सेवा (1974 से 1996):</strong> पी०एम०एस० प्रान्तीय चिकित्सा सेवा के अंतर्गत PHC परतावल, CHC तमकुहीराज, ई०एन०टी० सर्जन गोरखपुर सदर अस्पताल, बलरामपुर अस्पताल लखनऊ एवं प्रोफेसर BRD मेडिकल कॉलेज गोरखपुर में सेवाएं दीं।
+            </p>
+            <p class="text-xs sm:text-base text-slate-700 leading-relaxed" data-hi="<strong>चिकित्सक संगठन नेतृत्व:</strong> आई०एम०ए० गोरखपुर के सचिव व अध्यक्ष रहे। उत्तर प्रदेश के 12,000 सरकारी चिकित्सकों के संगठन पी०एम०एस० संघ उ०प्र० के निर्वाचित प्रदेश महामंत्री, प्रदेश अध्यक्ष एवं वर्तमान में प्रदेश संरक्षक हैं।" data-en="<strong>Medical Association Leadership:</strong> Secretary & President of IMA Gorakhpur. Elected State Secretary, President and current Patron of PMS Association representing 12,000 govt doctors in U.P.">
+              <strong>चिकित्सक संगठन नेतृत्व:</strong> आई०एम०ए० गोरखपुर के सचिव व अध्यक्ष रहे। उत्तर प्रदेश के 12,000 सरकारी चिकित्सकों के संगठन पी०एम०एस० संघ उ०प्र० के निर्वाचित प्रदेश महामंत्री, प्रदेश अध्यक्ष एवं वर्तमान में प्रदेश संरक्षक हैं।
+            </p>
+          </div>
+
+          <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 border-l-4 border-sp-green pl-3 flex items-center gap-2">
+              <span>🏫</span>
+              <span data-hi="शिक्षा क्षेत्र में योगदान: पी०के० स्नातकोत्तर महाविद्यालय" data-en="Educational Contribution: P.K. Post Graduate College">शिक्षा क्षेत्र में योगदान: पी०के० स्नातकोत्तर महाविद्यालय</span>
+            </h3>
+            <p class="text-xs sm:text-base text-slate-700 leading-relaxed" data-hi="वर्ष 2012 के बाद ग्रामीण एवं पिछड़े क्षेत्र की छात्राओं की उच्च शिक्षा हेतु अपने गाँव में स्वयं की जमीन पर निजी स्रोतों से <strong>पी०के० स्नातकोत्तर महाविद्यालय</strong> की स्थापना की। वर्तमान में इसमें लगभग 1800 छात्र-छात्राएं अध्ययनरत हैं।" data-en="Founded <strong>P.K. Post Graduate College</strong> in his native village on personal land for rural girl students' higher education. Currently over 1800 students study here.">
+              वर्ष 2012 के बाद ग्रामीण एवं पिछड़े क्षेत्र की छात्राओं की उच्च शिक्षा हेतु अपने गाँव में स्वयं की जमीन पर निजी स्रोतों से <strong>पी०के० स्नातकोत्तर महाविद्यालय</strong> की स्थापना की। वर्तमान में इसमें लगभग 1800 छात्र-छात्राएं अध्ययनरत हैं।
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- POLITICAL JOURNEY SECTION -->
+  <section id="political" class="py-12 sm:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
+        <span class="text-sp-green font-bold text-xs uppercase tracking-wider bg-green-50 px-3 py-1 rounded-full border border-green-200" data-hi="राजनीतिक सफ़र एवं उपलब्धियां" data-en="Political Journey & Milestones">
+          राजनीतिक सफ़र एवं उपलब्धियां
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2" data-hi="राजनीतिक जीवन का संपूर्ण विवरण" data-en="Complete Overview of Political Career">राजनीतिक जीवन का संपूर्ण विवरण</h2>
+      </div>
+
+      <div class="space-y-4 max-w-5xl mx-auto text-xs sm:text-base text-slate-700">
+        
+        <div class="p-5 sm:p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+          <h4 class="font-extrabold text-slate-900 text-sm sm:text-lg text-sp-red" data-hi="📍 1996 - राजनीति में प्रवेश एवं पूर्णकालिक सेवा" data-en="📍 1996 - Entry into Politics & Full-time Public Service">📍 1996 - राजनीति में प्रवेश एवं पूर्णकालिक सेवा</h4>
+          <p data-hi="वर्ष 1996 में बलरामपुर अस्पताल लखनऊ से वरिष्ठ ई०एन०टी० सर्जन का पद त्यागकर पूज्य नेताजी (स्व० मुलायम सिंह यादव जी) के सानिध्य में समाजवादी पार्टी से राजनीति की शुरुआत की।" data-en="In 1996, resigned from Senior ENT Surgeon position at Balrampur Hospital Lucknow and joined Samajwadi Party under Mulayam Singh Yadav Ji.">वर्ष 1996 में बलरामपुर अस्पताल लखनऊ से वरिष्ठ ई०एन०टी० सर्जन का पद त्यागकर पूज्य नेताजी (स्व० मुलायम सिंह यादव जी) के सानिध्य में समाजवादी पार्टी से राजनीति की शुरुआत की।</p>
+        </div>
+
+        <div class="p-5 sm:p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+          <h4 class="font-extrabold text-slate-900 text-sm sm:text-lg text-sp-green" data-hi="🏛️ 2002 से 2012 - लगातार 10 वर्षों तक विधायक" data-en="🏛️ 2002 to 2012 - Elected MLA for 10 Consecutive Years">🏛️ 2002 से 2012 - लगातार 10 वर्षों तक विधायक</h4>
+          <p data-hi="सेवरहीं विधान-सभा (वर्तमान में तमकुहीराज) से लगातार 2 बार (10 वर्षों तक) विधायक चुने गए।" data-en="Elected MLA twice (10 years) from Seorahi (now Tamkuhi Raj).">सेवरहीं विधान-सभा (वर्तमान में तमकुहीराज) से लगातार 2 बार (10 वर्षों तक) विधायक चुने गए।</p>
+        </div>
+
+        <div class="p-5 sm:p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-2">
+          <h4 class="font-extrabold text-slate-900 text-sm sm:text-lg text-sp-red" data-hi="✊ 2024 - समाजवादी पार्टी में पुन: घर वापसी" data-en="✊ 2024 - Rejoined Samajwadi Party">✊ 2024 - समाजवादी पार्टी में पुन: घर वापसी</h4>
+          <p data-hi="समर्थकों एवं क्षेत्रीय सम्मानित जनता के विशेष आग्रह पर 28 मई 2024 को राष्ट्रीय अध्यक्ष आदरणीय अखिलेश यादव जी के समक्ष पुनः समाजवादी पार्टी की सदस्यता ग्रहण की।" data-en="Rejoined Samajwadi Party on 28 May 2024 under National President Akhilesh Yadav Ji.">समर्थकों एवं क्षेत्रीय सम्मानित जनता के विशेष आग्रह पर 28 मई 2024 को राष्ट्रीय अध्यक्ष आदरणीय अखिलेश यादव जी के समक्ष पुनः समाजवादी पार्टी की सदस्यता ग्रहण की।</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- KEY INITIATIVES SECTION -->
+  <section id="initiatives" class="py-12 sm:py-24 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-16">
+        <span class="text-sp-red font-bold text-xs uppercase tracking-wider bg-red-50 px-3 py-1 rounded-full border border-red-200" data-hi="विकास एवं सेवा" data-en="Services & Development">विकास एवं सेवा</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2" data-hi="प्रमुख विधायी एवं सामाजिक कार्य" data-en="Key Initiatives">प्रमुख विधायी एवं सामाजिक कार्य</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <div class="w-12 h-12 bg-red-100 text-sp-red rounded-xl flex items-center justify-center font-bold text-2xl mb-5">🩺</div>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2 sm:mb-3" data-hi="वरिष्ठ स्वास्थ्य सेवा" data-en="Senior Medical Service">वरिष्ठ स्वास्थ्य सेवा</h3>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed" data-hi="PHC परतावल, CHC तमकुहीराज, ENT सर्जन गोरखपुर सदर अस्पताल, बलरामपुर अस्पताल लखनऊ एवं पूर्व प्रोफेसर BRD मेडिकल कॉलेज गोरखपुर।" data-en="Served at PHC Partawal, CHC Tamkuhi Raj, Gorakhpur Sadar Hospital, Balrampur Hospital Lucknow & BRD Medical College.">
+            PHC परतावल, CHC तमकुहीराज, ENT सर्जन गोरखपुर सदर अस्पताल, बलरामपुर अस्पताल लखनऊ एवं पूर्व प्रोफेसर BRD मेडिकल कॉलेज गोरखपुर।
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <div class="w-12 h-12 bg-green-100 text-sp-green rounded-xl flex items-center justify-center font-bold text-2xl mb-5">🤝</div>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2 sm:mb-3" data-hi="चिकित्सक संघ नेतृत्व" data-en="Doctors' Association Leader">चिकित्सक संघ नेतृत्व</h3>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed" data-hi="उत्तर प्रदेश के 12,000 सरकारी चिकित्सकों के P.M.S. संघ के निर्वाचित प्रदेश महामंत्री, प्रदेश अध्यक्ष एवं वर्तमान में प्रदेश संरक्षक।" data-en="Elected General Secretary, President and current Patron of PMS Association for 12,000 govt doctors in U.P.">
+            उत्तर प्रदेश के 12,000 सरकारी चिकित्सकों के P.M.S. संघ के निर्वाचित प्रदेश महामंत्री, प्रदेश अध्यक्ष एवं वर्तमान में प्रदेश संरक्षक।
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+          <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center font-bold text-2xl mb-5">🏛️</div>
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2 sm:mb-3" data-hi="जन-कल्याण एवं राष्ट्र सेवा" data-en="Public Welfare Contribution">जन-कल्याण एवं राष्ट्र सेवा</h3>
+          <p class="text-slate-600 text-xs sm:text-sm leading-relaxed" data-hi="विधान सभा जांच समितियों के अध्यक्ष। कोरोना काल में ₹1 लाख PM Cares Fund तथा ₹50,000 CM Cares Fund में एवं राम जन्मभूमि तीर्थ क्षेत्र में ₹1 लाख का सहयोग।" data-en="Assembly inquiry committee chairman. Donated ₹1 Lakh PM Cares, ₹50k CM Cares & ₹1 Lakh to Ram Janmabhoomi fund.">
+            विधान सभा जांच समितियों के अध्यक्ष। कोरोना काल में ₹1 लाख PM Cares Fund तथा ₹50,000 CM Cares Fund में एवं राम जन्मभूमि तीर्थ क्षेत्र में ₹1 लाख का सहयोग।
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YOUTUBE VIDEO SECTION -->
+  <section id="youtube" class="py-12 sm:py-24 bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+        <span class="text-red-500 font-bold text-[10px] sm:text-xs uppercase tracking-wider bg-red-950 px-3 py-1 rounded-full border border-red-800" data-hi="आधिकारिक वीडियो" data-en="Official Video">आधिकारिक वीडियो</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2 sm:mt-3" data-hi="Dr. P.K. Rai - घर वापसी (यूट्यूब वीडियो)" data-en="Dr. P.K. Rai - Homecoming (YouTube Video)">Dr. P.K. Rai - घर वापसी (यूट्यूब वीडियो)</h2>
+        <p class="text-slate-400 text-xs sm:text-sm mt-1 sm:mt-2" data-hi="आदरणीय अखिलेश यादव जी की उपस्थिति में Dr. P.K. Rai का संबोधन।" data-en="Address by Dr. P.K. Rai in presence of Hon'ble Akhilesh Yadav Ji.">
+          आदरणीय अखिलेश यादव जी की उपस्थिति में Dr. P.K. Rai का संबोधन।
+        </p>
+      </div>
+
+      <div class="max-w-4xl mx-auto bg-slate-800 rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-red-600/50 shadow-2xl">
+        <div class="relative pt-[56.25%] w-full bg-black">
+          <iframe id="pkRaiYtPlayer" class="absolute top-0 left-0 w-full h-full" 
+                  src="https://www.youtube.com/embed/SJpXFtko62o?enablejsapi=1&autoplay=0&rel=0" 
+                  title="Dr.P.K.Rai घर वापसी" 
+                  frameborder="0" 
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                  allowfullscreen>
+          </iframe>
+        </div>
+        <div class="p-4 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+          <div>
+            <h3 class="font-extrabold text-base sm:text-xl text-white" data-hi="Dr. P.K. Rai — घर वापसी" data-en="Dr. P.K. Rai — Homecoming">Dr. P.K. Rai — घर वापसी</h3>
+            <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5" data-hi="समाजवादी पार्टी राष्ट्रीय अध्यक्ष अखिलेश यादव जी की उपस्थिति में संबोधन" data-en="Speech in presence of Samajwadi Party National President Akhilesh Yadav Ji">समाजवादी पार्टी राष्ट्रीय अध्यक्ष अखिलेश यादव जी की उपस्थिति में संबोधन</p>
+          </div>
+          <a href="https://youtu.be/SJpXFtko62o?feature=shared" class="yt-external-link w-full sm:w-auto px-5 py-2.5 sm:py-3 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold rounded-xl text-xs uppercase tracking-wider shadow-lg transition-all flex items-center justify-center gap-2">
+            <span>▶</span>
+            <span data-hi="YouTube ऐप पर खोलें" data-en="Open in YouTube App">YouTube ऐप पर खोलें</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLEAN NORMAL PHOTO GALLERY SECTION (WITH SHOW MORE) -->
+  <section id="mainphotogallery" class="py-12 sm:py-24 bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+        <span class="text-amber-400 font-bold text-xs uppercase tracking-wider bg-amber-950 px-3.5 py-1.5 rounded-full border border-amber-800" data-hi="चित्र दीर्घा" data-en="Photo Gallery">चित्र दीर्घा</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-3" data-hi="डॉ. पी.के. राय - फोटो गैलरी (drpkrai.com)" data-en="Dr. P.K. Rai - Photo Gallery">डॉ. पी.के. राय - फोटो गैलरी</h2>
+        <p class="text-slate-400 text-xs sm:text-sm mt-2" data-hi="क्षेत्रीय दौरों, सम्मेलनों और जन-सभाओं की सभी आधिकारिक तस्वीरें।" data-en="All official photos of regional visits, conferences and public meetings.">
+          क्षेत्रीय दौरों, सम्मेलनों और जन-सभाओं की सभी आधिकारिक तस्वीरें।
+        </p>
+      </div>
+
+      <div class="bg-slate-950 p-4 sm:p-6 rounded-3xl border border-slate-800 shadow-2xl">
+        <div id="cleanGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 pr-1">
+          <!-- Dynamically populated from JavaScript -->
+        </div>
+
+        <!-- Show More / Show Less Button Container -->
+        <div class="text-center mt-8">
+          <button id="mainShowMoreBtn" class="px-8 py-3 bg-amber-500 hover:bg-amber-600 active:scale-95 text-slate-950 font-extrabold rounded-full shadow-xl transition-all cursor-pointer text-xs sm:text-sm uppercase tracking-wider">
+            Show More (और देखें)
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DIRECT FACEBOOK LINK SECTION -->
+  <section id="facebook" class="py-12 sm:py-24 bg-slate-100 border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <span class="text-blue-600 font-bold text-xs uppercase tracking-wider bg-blue-50 px-3 py-1 rounded-full border border-blue-200" data-hi="सोशल मीडिया" data-en="Social Media">सोशल मीडिया</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2 sm:mt-3" data-hi="आधिकारिक फेसबुक पेज / प्रोफाइल" data-en="Official Facebook Page / Profile">आधिकारिक फेसबुक पेज / प्रोफाइल</h2>
+      <p class="text-slate-600 text-xs sm:text-sm mt-2 max-w-xl mx-auto" data-hi="डॉ. पी.के. राय के सोशल मीडिया अपडेट्स, जन-सभाओं और ताज़ा समाचारों के लिए नीचे दिए गए बटन पर क्लिक करके सीधे फेसबुक से जुड़ें।" data-en="Connect directly with Dr. P.K. Rai's Facebook page/profile for live updates.">
+        डॉ. पी.के. राय के सोशल मीडिया अपडेट्स, जन-सभाओं और ताज़ा समाचारों के लिए नीचे दिए गए बटन पर क्लिक करके सीधे फेसबुक से जुड़ें।
+      </p>
+
+      <div class="mt-6 sm:mt-8 bg-white p-6 sm:p-12 rounded-3xl border border-slate-200 shadow-xl max-w-xl mx-auto space-y-4 sm:space-y-6">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 bg-blue-600 text-white rounded-2xl mx-auto flex items-center justify-center text-3xl sm:text-4xl font-extrabold shadow-lg">
+          f
+        </div>
+        <div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Dr. P.K. Rai Official Facebook</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 font-bold mt-0.5" data-hi="पूर्व विधायक तमकुहीराज | सार्वजनिक व्यक्ति" data-en="Ex-MLA Tamkuhi Raj | Public Figure">पूर्व विधायक तमकुहीराज | सार्वजनिक व्यक्ति</p>
+        </div>
+
+        <a href="https://www.facebook.com/share/1DgviYM3FA/" class="fb-external-link inline-flex items-center justify-center gap-2.5 w-full py-3.5 sm:py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl shadow-lg transition-all text-xs sm:text-sm">
+          <span>🌐</span>
+          <span data-hi="फेसबुक प्रोफाइल खोलें (Open Facebook)" data-en="Open Facebook Profile">फेसबुक प्रोफाइल खोलें (Open Facebook)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & GMAIL FORM SECTION -->
+  <section id="contact" class="py-12 sm:py-24 bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <span class="text-sp-green font-bold text-[10px] sm:text-xs uppercase tracking-wider bg-green-950 px-3.5 py-1.5 rounded-full border border-green-800 shadow-sm" data-hi="जन-सुनवाई एवं शिकायत पोर्टल" data-en="Public Grievance Portal">
+          जन-सुनवाई एवं शिकायत पोर्टल
+        </span>
+        <h2 class="text-2xl sm:text-5xl font-extrabold text-white mt-3" data-hi="अपनी समस्या या सुझाव सीधे भेजें" data-en="Send Your Grievance or Suggestion Directly">अपनी समस्या या सुझाव सीधे भेजें</h2>
+        <p class="text-slate-400 text-xs sm:text-base mt-2" data-hi="नीचे दिए गए बॉक्स में अपना नाम, पता, फोन नंबर और अपनी समस्या लिखें। Send बटन दबाते ही संदेश डॉ. पी.के. राय के Gmail (drraipk@gmail.com) पर पहुंच जाएगा।" data-en="Fill in your details below. Clicking send will open Gmail addressed directly to Dr. P.K. Rai (drraipk@gmail.com).">
+          नीचे दिए गए बॉक्स में अपना नाम, पता, फोन नंबर और अपनी समस्या लिखें। Send बटन दबाते ही संदेश डॉ. पी.के. राय के Gmail (drraipk@gmail.com) पर पहुंच जाएगा।
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start max-w-6xl mx-auto">
+        
+        <div class="lg:col-span-5 space-y-3 sm:space-y-4">
+          
+          <div class="p-5 sm:p-6 bg-slate-800 rounded-2xl sm:rounded-3xl border border-slate-700 shadow-xl space-y-1">
+            <span class="text-[11px] text-amber-400 font-bold uppercase" data-hi="कार्यालय पता" data-en="Office Address">कार्यालय पता</span>
+            <h4 class="text-base sm:text-lg font-bold text-white" data-hi="परमानन्द आश्रम" data-en="Parmanand Ashram">परमानन्द आश्रम</h4>
+            <p class="text-xs text-slate-300 leading-relaxed" data-hi="पैडलेगंज, कसया रोड, कालेपुर, गोरखपुर (उ०प्र०) - 273001" data-en="Padleganj, Kasia Road, Kalepur, Gorakhpur (U.P.) - 273001">
+              पैडलेगंज, कसया रोड, कालेपुर, गोरखपुर (उ०प्र०) - 273001
+            </p>
+          </div>
+
+          <a href="tel:+919415905658" class="p-5 sm:p-6 bg-slate-800 hover:bg-slate-750 active:bg-slate-700 border border-slate-700 hover:border-sp-red rounded-2xl sm:rounded-3xl transition-all flex items-center justify-between group shadow-xl block">
+            <div>
+              <span class="text-[11px] text-slate-400 font-bold uppercase" data-hi="प्राथमिक फोन" data-en="Primary Phone">प्राथमिक फोन</span>
+              <p class="text-lg sm:text-xl font-extrabold text-white group-hover:text-sp-red transition-colors">+91 9415905658</p>
+            </div>
+            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-red-500/10 text-sp-red rounded-2xl flex items-center justify-center text-lg sm:text-xl shrink-0">
+              📞
+            </div>
+          </a>
+
+          <a href="tel:+918303138738" class="p-5 sm:p-6 bg-slate-800 hover:bg-slate-750 active:bg-slate-700 border border-slate-700 hover:border-sp-green rounded-2xl sm:rounded-3xl transition-all flex items-center justify-between group shadow-xl block">
+            <div>
+              <span class="text-[11px] text-slate-400 font-bold uppercase" data-hi="द्वितीयक फोन" data-en="Secondary Phone">द्वितीयक फोन</span>
+              <p class="text-lg sm:text-xl font-extrabold text-white group-hover:text-sp-green transition-colors">+91 8303138738</p>
+            </div>
+            <div class="w-10 h-10 sm:w-12 sm:h-12 bg-green-500/10 text-sp-green rounded-2xl flex items-center justify-center text-lg sm:text-xl shrink-0">
+              📱
+            </div>
+          </a>
+
+          <div class="p-5 sm:p-6 bg-slate-800 rounded-2xl sm:rounded-3xl border border-slate-700 text-center">
+            <span class="text-[11px] text-slate-400 font-bold uppercase" data-hi="ईमेल आईडी" data-en="Email Address">ईमेल आईडी</span>
+            <p class="text-base sm:text-lg font-bold text-amber-400 mt-0.5">drraipk@gmail.com</p>
+          </div>
+
+        </div>
+
+        <div class="lg:col-span-7 bg-slate-800/90 border border-slate-700 p-5 sm:p-10 rounded-2xl sm:rounded-3xl shadow-2xl relative overflow-hidden">
+          
+          <div class="absolute top-0 left-0 w-full h-2 sp-flag-gradient"></div>
+
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-4 sm:mb-6 flex items-center gap-2">
+            <span>📩</span>
+            <span data-hi="जन-सुनवाई पत्र / फॉर्म" data-en="Grievance Form">जन-सुनवाई पत्र / फॉर्म</span>
+          </h3>
+
+          <form id="pkRaiContactForm" class="space-y-3.5 sm:space-y-4 text-left">
+            
+            <div>
+              <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-hi="आपका नाम *" data-en="Your Name *">आपका नाम *</label>
+              <input type="text" id="userName" required placeholder="अपना पूरा नाम दर्ज करें" class="w-full px-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-sp-red transition-colors" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-hi="मोबाइल नंबर *" data-en="Mobile Number *">मोबाइल नंबर *</label>
+                <input type="tel" id="userPhone" required placeholder="10 अंकों का मोबाइल नंबर" class="w-full px-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-sp-red transition-colors" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-hi="ग्राम / वार्ड / पता *" data-en="Address *">ग्राम / वार्ड / पता *</label>
+                <input type="text" id="userAddress" required placeholder="अपना पूरा पता लिखें" class="w-full px-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-sp-red transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-300 uppercase mb-1" data-hi="अपनी समस्या या सुझाव *" data-en="Your Message / Grievance *">अपनी समस्या या सुझाव *</label>
+              <textarea id="userProblem" rows="4" required placeholder="अपनी समस्या, शिकायत या सुझाव यहाँ लिखें..." class="w-full px-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-sp-red transition-colors"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 sm:py-4 bg-sp-red hover:bg-sp-redDark text-white font-extrabold rounded-xl sm:rounded-2xl shadow-xl transition-all text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer">
+              <span>🚀</span>
+              <span data-hi="Gmail पर संदेश भेजें (Send Message)" data-en="Send Message via Gmail">Gmail पर संदेश भेजें (Send Message)</span>
+            </button>
+
+            <p class="text-[10px] sm:text-[11px] text-slate-400 text-center mt-2" data-hi="नोट: बटन दबाते ही यह विवरण सीधे drraipk@gmail.com पर भेजने के लिए तैयार हो जाएगा।" data-en="Note: Clicking send opens Gmail pre-filled to drraipk@gmail.com.">
+              नोट: बटन दबाते ही यह विवरण सीधे drraipk@gmail.com पर भेजने के लिए तैयार हो जाएगा।
+            </p>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- COMPACT FOOTER WITH SMALL ADMIN PANEL BADGE -->
+  <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      
+      <p class="text-xs text-slate-400">&copy; 2026 डॉ. प्रमोद कुमार राय (डॉ० पी०के० राय) पूर्व विधायक। सर्वाधिकार सुरक्षित।</p>
+
+      <!-- Sleek Compact Admin Panel Badge -->
+      <div class="inline-flex items-center gap-2 bg-slate-900 px-4 py-1.5 rounded-full border border-slate-800 shadow-inner">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Admin:</span>
+        <button id="openAdminBtn" class="text-xs font-bold text-amber-400 hover:text-amber-300 transition-colors cursor-pointer flex items-center gap-1">
+          <span>🔐</span> Login Panel
+        </button>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- DYNAMIC PHOTOS PAGE / MODAL WITH SHOW MORE -->
+  <div id="photosPageModal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-lg z-[1050] hidden flex-col overflow-y-auto">
+    <div class="sticky top-0 bg-slate-900 border-b border-slate-800 p-4 flex justify-between items-center z-10 shadow-lg">
+      <div class="flex items-center gap-3">
+        <span class="text-amber-400 text-2xl">📷</span>
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">Photos - डॉ० प्रमोद कुमार राय (Ex-MLA)</h3>
+          <p class="text-xs text-slate-400">drpkrai.com अधिकारिक फोटो संग्रह gallery</p>
+        </div>
+      </div>
+      <button id="closePhotosPageModal" class="bg-slate-800 text-white w-10 h-10 rounded-full text-xl font-bold flex items-center justify-center hover:bg-red-600 transition-colors cursor-pointer">&times;</button>
+    </div>
+
+    <div class="p-4 sm:p-8 max-w-7xl mx-auto w-full">
+      <div id="photosPageModalGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <!-- Dynamic Photo Cards rendered by JS -->
+      </div>
+
+      <!-- Modal Show More Button -->
+      <div class="text-center mt-8 pb-8">
+        <button id="modalShowMoreBtn" class="px-8 py-3 bg-amber-500 hover:bg-amber-600 active:scale-95 text-slate-950 font-extrabold rounded-full shadow-xl transition-all cursor-pointer text-xs sm:text-sm uppercase tracking-wider">
+          Show More (और देखें)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL SCREEN ENLARGED PHOTO LIGHTBOX (PHOTO ZOOM VIEW) -->
+  <div id="imageLightboxModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[1300] hidden flex-col items-center justify-center p-4 transition-all duration-300">
+    <button id="closeLightboxBtn" class="absolute top-4 right-4 text-white text-3xl font-bold bg-slate-800/80 hover:bg-red-600 w-12 h-12 rounded-full flex items-center justify-center cursor-pointer transition-colors z-20">&times;</button>
+    <div class="max-w-5xl max-h-[85vh] flex flex-col items-center relative">
+      <img id="lightboxImage" src="" alt="Enlarged View" class="max-w-full max-h-[75vh] object-contain rounded-xl shadow-2xl border border-slate-700" />
+      <h4 id="lightboxCaption" class="text-white text-sm sm:text-base font-bold mt-4 text-center px-4 bg-slate-900/80 py-2 rounded-xl border border-slate-800"></h4>
+    </div>
+  </div>
+
+  <!-- PROTECTED ADMIN LOGIN & GALLERY MANAGER MODAL -->
+  <div id="adminModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[1100] hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-md w-full text-white shadow-2xl relative">
+      
+      <button id="closeAdminModal" class="absolute top-4 right-4 text-slate-400 hover:text-white text-2xl font-bold cursor-pointer">&times;</button>
+
+      <!-- STEP 1: AUTHENTICATION LOGIN FORM -->
+      <div id="adminLoginForm" class="space-y-4">
+        <div class="text-center">
+          <span class="text-3xl">🔐</span>
+          <h3 class="text-xl font-extrabold text-white mt-2">एडमिन पैनल लॉगिन</h3>
+          <p class="text-xs text-slate-400 mt-1">तस्वीरें जोड़ने या हटाने के लिए आईडी और पासवर्ड दर्ज करें</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">आईडी (ID):</label>
+          <input type="text" id="adminIdInput" placeholder="अपनी आईडी दर्ज करें" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-300 uppercase mb-1">पासवर्ड (Password):</label>
+          <input type="password" id="adminPassInput" placeholder="अपना पासवर्ड दर्ज करें" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <button id="adminLoginSubmit" class="w-full py-3.5 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-slate-950 font-extrabold rounded-xl transition-all uppercase tracking-wider text-sm cursor-pointer">
+          लॉगइन करें (Login)
+        </button>
+        <p id="loginErrorMsg" class="text-xs text-red-400 text-center hidden font-bold">गलत आईडी या पासवर्ड!</p>
+      </div>
+
+      <!-- STEP 2: PROTECTED MANAGER PANEL -->
+      <div id="adminManagerPanel" class="space-y-4 hidden">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+          <h3 class="text-lg font-extrabold text-amber-400">🖼️ फोटो मैनेजर (Admin Panel)</h3>
+          <button id="adminLogoutBtn" class="text-xs bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg font-bold cursor-pointer">लॉगआउट</button>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">फोटो का शीर्षक (Title):</label>
+            <input type="text" id="newPhotoTitle" placeholder="जैसे: तमकुहीराज जन-सभा" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-sp-green" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase mb-1">फोटो का लिंक (Image URL):</label>
+            <input type="text" id="newPhotoUrl" placeholder="https://image-url-here.jpg" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs focus:outline-none focus:border-sp-green" />
+          </div>
+
+          <button id="addNewPhotoBtn" class="w-full py-3 bg-sp-green hover:bg-sp-greenDark text-white font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer">
+            ➕ नई फोटो गैलरी में जोड़ें
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800">
+          <p class="text-xs font-bold text-slate-400 mb-2">मौजूदा तस्वीरें हटाएं (Delete Photos):</p>
+          <div id="adminPhotoDeleteList" class="max-h-40 overflow-y-auto space-y-2 pr-1">
+            <!-- Delete list rendered via JS -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // CHAT / GRIEVANCE FORM MODAL LOGIC
+      const chatWidgetToggle = document.getElementById('chatWidgetToggle');
+      const chatFormModal = document.getElementById('chatFormModal');
+      const closeChatModal = document.getElementById('closeChatModal');
+      const popupGrievanceForm = document.getElementById('popupGrievanceForm');
+
+      if (chatWidgetToggle && chatFormModal) {
+        chatWidgetToggle.addEventListener('click', () => {
+          chatFormModal.classList.remove('hidden');
+          chatFormModal.classList.add('flex');
+          const badge = document.getElementById('chatWidgetBadge');
+          if (badge) badge.classList.add('hidden');
+        });
+      }
+
+      if (closeChatModal && chatFormModal) {
+        closeChatModal.addEventListener('click', () => {
+          chatFormModal.classList.add('hidden');
+          chatFormModal.classList.remove('flex');
+        });
+      }
+
+      if (popupGrievanceForm) {
+        popupGrievanceForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('popupUserName').value.trim();
+          const phone = document.getElementById('popupUserPhone').value.trim();
+          const address = document.getElementById('popupUserAddress').value.trim();
+          const problem = document.getElementById('popupUserProblem').value.trim();
+
+          const emailTarget = "drraipk@gmail.com";
+          const subject = encodeURIComponent(`[चैट पोर्टल / जन-सुनवाई] समस्या: ${name}`);
+          const body = encodeURIComponent(
+            `आदरणीय डॉ. पी.के. राय जी,\n\n` +
+            `नाम: ${name}\n` +
+            `मोबाइल नंबर: ${phone}\n` +
+            `पता: ${address}\n\n` +
+            `समस्या / संदेश:\n${problem}\n\n` +
+            `धन्यवाद,\n${name}`
+          );
+
+          window.location.href = `mailto:${emailTarget}?subject=${subject}&body=${body}`;
+          chatFormModal.classList.add('hidden');
+          chatFormModal.classList.remove('flex');
+          popupGrievanceForm.reset();
+        });
+      }
+
+      // GALLERY PHOTOS DATA
+      const defaultGalleryPhotos = [
+        { id: 0, title: "डॉ. पी.के. राय - अधिकारिक प्रोफाइल (drpkrai.com)", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_1569.jpeg/:/rs=w:356,h:200,cg:true,m/cr=w:356,h:200/qt=q:95" },
+        { id: 1, title: "डॉ. पी. के. राय - पूर्व विधायक तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/FB_IMG_1644498562338%5B1%5D.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:720,h:721,cg:true" },
+        { id: 2, title: "स्वतंत्रता संग्राम सेनानी परिवार - ऐतिहासिक धरोहर", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/20220103_115004.jpg/:/rs=w:2320,h:1044" },
+        { id: 3, title: "क्षेत्रीय जन-सभा एवं जन-संवाद कार्यक्रम", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_1953.webp/:/cr=t:0%25,l:3.47%25,w:93.06%25,h:93.06%25/rs=w:984,h:823/qt=q:30" },
+        { id: 4, title: "जन-संपर्क व पदयात्रा - तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/6cac55cd-2296-40f4-bca7-3deaa635e1a7.jpeg/:/cr=t:0%25,l:2.25%25,w:95.5%25,h:100%25/rs=w:1160,h:872/qt=q:30" },
+        { id: 5, title: "ग्रामीण क्षेत्रों में पदयात्रा एवं चौपाल", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/362e515b-a86c-418f-93d7-a756f7fec47e.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:1160,h:870" },
+        { id: 6, title: "कुशीनगर जन-कल्याण कार्यक्रम", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/23524d8d-59fb-45d7-bc29-220637415849.jpeg/:/rs=w:1160,h:773" },
+        { id: 7, title: "कार्यकर्ताओं के साथ समीक्षा बैठक", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/WhatsApp%20Image%202022-06-04%20at%2012.50.35%20PM.jpeg/:/rs=w:1160,h:874" },
+        { id: 8, title: "सामाजिक विचार-विमर्श एवं जन-सुनवाई", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/WhatsApp%20Image%202022-06-04%20at%2012.53.18%20PM%20(1).jpeg/:/rs=w:984,h:738" },
+        { id: 9, title: "क्षेत्रीय सम्मान समारोह", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/WhatsApp%20Image%202022-06-07%20at%207.43.57%20AM.jpeg/:/rs=w:984,h:887" },
+        { id: 10, title: "जन-प्रतिनिधित्व एवं सभा", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/20220320_122730.jpg/:/rs=w:2320,h:1044" },
+        { id: 11, title: "विकास कार्यों का निरीक्षण", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/WhatsApp%20Image%202022-06-04%20at%2012.53.19%20PM%20(2).jpeg/:/rs=w:1160,h:824" },
+        { id: 12, title: "क्षेत्रीय कार्यक्रम एवं अभिनंदन", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/6dfaeb33-f362-46b3-b55b-7fc803335ec1.jpeg/:/cr=t:12.49%25,l:0%25,w:100%25,h:75.03%25/rs=w:1280,h:640,cg:true" },
+        { id: 13, title: "जन-सेवा एवं संवाद", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/8b6b4b1e-a322-415b-9f5d-7b1dd718d024.jpeg/:/rs=w:591,cg:true,m" },
+        { id: 14, title: "जन-समस्या निवारण चौपाल", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/ab027974-653a-4f6c-9315-d1a8848ec8a9.jpeg/:/cr=t:40.25%25,l:5.56%25,w:85.23%25,h:39.35%25/rs=w:591,h:591,cg:true,m" },
+        { id: 15, title: "क्षेत्रीय संपर्क अभियान", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_7871.jpeg/:/rs=w:740,cg:true,m" },
+        { id: 16, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/2211ac50-3cd2-4cf5-b190-6f3d60f457bb.jpeg/:/rs=w:591,cg:true,m" },
+        { id: 17, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/b88beac7-dcf8-45b1-b091-f1d8ad6e9d50.jpg/:/rs=w:1160,h:870" },
+        { id: 18, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/722d8224-39a6-406f-bf37-5a4bb2b8d0ab.jpg/:/rs=w:984,h:1312" },
+        { id: 19, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_4787.jpeg/:/rs=w:2320,h:1934" },
+        { id: 20, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_4786.jpeg/:/rs=w:2320,h:1588" },
+        { id: 21, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_4791.jpeg/:/rs=w:2320,h:1547" },
+        { id: 22, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_4792.jpeg/:/rs=w:2320,h:1432" },
+        { id: 23, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_4795.jpeg/:/rs=w:2320,h:1547" },
+        { id: 24, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_4788.jpeg/:/rs=w:2320,h:1989" },
+        { id: 25, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_4783.jpeg/:/rs=w:2320,h:1547" },
+        { id: 26, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_4785.jpeg/:/rs=w:2320,h:1547" },
+        { id: 27, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_4782.jpeg/:/rs=w:2320,h:1547" },
+        { id: 28, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/33ae16a5-d255-4209-a164-8dbc491280a8.jpeg/:/rs=w:591,cg:true,m" },
+        { id: 29, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/cef74ae1-5f13-44f4-9426-30bbeb7a3e8c.jpeg/:/rs=w:591,cg:true,m" },
+        { id: 30, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/64f2fe26-c9ea-4d83-9e4a-b17e7b4815dd.jpeg/:/rs=w:591,cg:true,m" },
+        { id: 31, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/8611c831-23ec-4225-b0c6-10cb6f124ab1.jpeg/:/" },
+        { id: 32, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/201cfdbd-41d0-4983-bc38-99e9cda70343.jpeg/:/rs=w:580,cg:true,m" },
+        { id: 33, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/ab027974-653a-4f6c-9315-d1a8848ec8a9.jpeg/:/cr=t:40.25%25,l:5.56%25,w:85.23%25,h:39.35%25/rs=w:591,h:591,cg:true,m" },
+        { id: 34, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/IMG_7871.jpeg/:/rs=w:740,cg:true,m" },
+        { id: 35, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/ab027974-653a-4f6c-9315-d1a8848ec8a9.jpeg/:/cr=t:40.25%25,l:5.56%25,w:85.23%25,h:39.35%25/rs=w:591,h:591,cg:true,m" },
+        { id: 36, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/970aad5e-fd92-4762-8fe2-a3aceca93232.jpeg/:/rs=w:591,cg:true,m" },
+        { id: 37, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/5727f17e-0ee5-4759-a67b-1511c4436251.jpg/:/rs=w:984,h:1458" },
+        { id: 38, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/27629a7f-a1f1-4940-a2ba-25acd99e3110.jpg/:/rs=w:1160,h:653" },
+        { id: 39, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/a6183e11-8ae4-47a3-b244-9e84aeb7f569.jpg/:/rs=w:1160,h:870" },
+        { id: 40, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/b88beac7-dcf8-45b1-b091-f1d8ad6e9d50.jpg/:/rs=w:1160,h:870" },
+        { id: 41, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/68822187-4fa6-4e96-af04-a1e0be3bdce2.jpeg/:/rs=w:591,cg:true,m" },
+        { id: 42, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/d63ff1b0-1c36-411c-8e62-6ebb0a9fb906.jpeg/:/rs=w:740,cg:true,m" },
+        { id: 43, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/0a5de2b4-0267-4733-8583-d9ee37cb116f.jpeg/:/rs=w:591,cg:true,m" },
+        { id: 44, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/57b70804-b84d-41c4-924b-18e189ace56f.jpeg/:/rs=w:591,cg:true,m" },
+        { id: 45, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/0cafc3e0-ba99-4eb3-ae34-848cd8c9384a.jpeg/:/rs=w:591,cg:true,m" },
+        { id: 46, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/a5e2cfe4-0607-41a1-a3ba-91223d77a647.jpeg/:/rs=w:740,cg:true,m" },
+        { id: 47, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/20220222_135249.jpg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:740,cg:true" },
+        { id: 48, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/%2B91%2083031%2038738%2020220602_085002%20-%20Copy.jpg/:/rs=w:640,cg:true,m" },
+        { id: 49, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/Adobe%20Scan%2003%20Jun%202022_1.jpg/:/rs=w:1160,h:706" },
+        { id: 50, title: "कार्यकर्ता सम्मेलन तमकुहीराज", url: "https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/Adobe%20Scan%2003%20Jun%202022%20(4)_1.jpg/:/rs=w:1160,h:1608" }
+      ];
+
+      function getStoredGalleryPhotos() {
+        const stored = localStorage.getItem('pkrai_clean_photos');
+        if (stored) {
+          try { 
+            const parsed = JSON.parse(stored);
+            return parsed.filter(p => p.url && p.url.trim() !== "");
+          } catch(e) { 
+            return defaultGalleryPhotos; 
+          }
+        }
+        return defaultGalleryPhotos;
+      }
+
+      function saveGalleryPhotos(photos) {
+        localStorage.setItem('pkrai_clean_photos', JSON.stringify(photos));
+      }
+
+      // STATE FOR SHOW MORE / SHOW LESS
+      let isMainGalleryExpanded = false;
+      let isModalGalleryExpanded = false;
+
+      // LIGHTBOX / ZOOM PHOTO LOGIC
+      const imageLightboxModal = document.getElementById('imageLightboxModal');
+      const lightboxImage = document.getElementById('lightboxImage');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+      function openLightbox(url, title) {
+        if (lightboxImage && imageLightboxModal && lightboxCaption) {
+          lightboxImage.src = url;
+          lightboxCaption.innerText = title;
+          imageLightboxModal.classList.remove('hidden');
+          imageLightboxModal.classList.add('flex');
+        }
+      }
+
+      function closeLightbox() {
+        if (imageLightboxModal) {
+          imageLightboxModal.classList.add('hidden');
+          imageLightboxModal.classList.remove('flex');
+          if (lightboxImage) lightboxImage.src = '';
+        }
+      }
+
+      closeLightboxBtn?.addEventListener('click', closeLightbox);
+      imageLightboxModal?.addEventListener('click', (e) => {
+        if (e.target === imageLightboxModal) closeLightbox();
+      });
+
+      // RENDER MAIN CLEAN GALLERY (Limit 10 initially)
+      function renderCleanGallery() {
+        const grid = document.getElementById('cleanGalleryGrid');
+        const showMoreBtn = document.getElementById('mainShowMoreBtn');
+        if (!grid) return;
+
+        const photos = getStoredGalleryPhotos();
+        grid.innerHTML = '';
+
+        const visiblePhotos = isMainGalleryExpanded ? photos : photos.slice(0, 10);
+
+        visiblePhotos.forEach((photo) => {
+          const item = document.createElement('div');
+          item.className = "bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 shadow-md hover:border-sp-red transition-all group cursor-pointer";
+
+          item.innerHTML = `
+            <div class="h-48 sm:h-56 overflow-hidden bg-slate-950 relative flex items-center justify-center">
+              <img src="${photo.url}" onerror="this.src='https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/FB_IMG_1644498562338%5B1%5D.jpg/';" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-3.5 text-center bg-slate-900">
+              <h4 class="text-xs sm:text-sm font-extrabold text-slate-200 truncate">${photo.title}</h4>
+            </div>
+          `;
+
+          // Click on Photo to Zoom/Enlarge
+          item.addEventListener('click', () => {
+            openLightbox(photo.url, photo.title);
+          });
+
+          grid.appendChild(item);
+        });
+
+        if (showMoreBtn) {
+          if (photos.length <= 10) {
+            showMoreBtn.classList.add('hidden');
+          } else {
+            showMoreBtn.classList.remove('hidden');
+            showMoreBtn.textContent = isMainGalleryExpanded ? "Show Less (कम देखें)" : "Show More (और देखें)";
+          }
+        }
+      }
+
+      // RENDER MODAL / PAGE GALLERY (Limit 10 initially)
+      function renderPhotosPageModalGrid() {
+        const grid = document.getElementById('photosPageModalGrid');
+        const showMoreBtn = document.getElementById('modalShowMoreBtn');
+        if (!grid) return;
+
+        const photos = getStoredGalleryPhotos();
+        grid.innerHTML = '';
+
+        const visiblePhotos = isModalGalleryExpanded ? photos : photos.slice(0, 10);
+
+        visiblePhotos.forEach((photo) => {
+          const item = document.createElement('div');
+          item.className = "bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 shadow-lg group cursor-pointer";
+
+          item.innerHTML = `
+            <div class="h-60 overflow-hidden bg-slate-950 relative flex items-center justify-center">
+              <img src="${photo.url}" onerror="this.src='https://img1.wsimg.com/isteam/ip/16dd4efd-d3fe-491e-b963-7c0f36d52377/FB_IMG_1644498562338%5B1%5D.jpg/';" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" />
+            </div>
+            <div class="p-4 bg-slate-900 text-center">
+              <h4 class="text-xs sm:text-sm font-bold text-slate-200">${photo.title}</h4>
+            </div>
+          `;
+
+          // Click on Photo to Zoom/Enlarge
+          item.addEventListener('click', () => {
+            openLightbox(photo.url, photo.title);
+          });
+
+          grid.appendChild(item);
+        });
+
+        if (showMoreBtn) {
+          if (photos.length <= 10) {
+            showMoreBtn.classList.add('hidden');
+          } else {
+            showMoreBtn.classList.remove('hidden');
+            showMoreBtn.textContent = isModalGalleryExpanded ? "Show Less (कम देखें)" : "Show More (और देखें)";
+          }
+        }
+      }
+
+      // SHOW MORE BUTTON EVENT LISTENERS
+      document.getElementById('mainShowMoreBtn')?.addEventListener('click', () => {
+        isMainGalleryExpanded = !isMainGalleryExpanded;
+        renderCleanGallery();
+      });
+
+      document.getElementById('modalShowMoreBtn')?.addEventListener('click', () => {
+        isModalGalleryExpanded = !isModalGalleryExpanded;
+        renderPhotosPageModalGrid();
+      });
+
+      function renderAdminDeleteList() {
+        const container = document.getElementById('adminPhotoDeleteList');
+        if (!container) return;
+        const photos = getStoredGalleryPhotos();
+        container.innerHTML = '';
+
+        if (photos.length === 0) {
+          container.innerHTML = '<p class="text-xs text-slate-500 text-center py-2">कोई फोटो उपलब्ध नहीं है</p>';
+          return;
+        }
+
+        photos.forEach((photo, idx) => {
+          const row = document.createElement('div');
+          row.className = "flex items-center justify-between bg-slate-900 p-2.5 rounded-xl border border-slate-700 text-xs";
+          row.innerHTML = `
+            <span class="truncate max-w-[200px] text-slate-300 font-medium">${idx+1}. ${photo.title}</span>
+            <button data-index="${idx}" class="delete-photo-btn bg-red-600 hover:bg-red-700 active:bg-red-800 text-white px-2.5 py-1 rounded-lg font-bold shrink-0 cursor-pointer">🗑️ हटाएं</button>
+          `;
+          container.appendChild(row);
+        });
+
+        document.querySelectorAll('.delete-photo-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const index = parseInt(e.target.getAttribute('data-index'));
+            let photos = getStoredGalleryPhotos();
+            photos.splice(index, 1);
+            saveGalleryPhotos(photos);
+            renderCleanGallery();
+            renderPhotosPageModalGrid();
+            renderAdminDeleteList();
+          });
+        });
+      }
+
+      renderCleanGallery();
+
+      // PHOTOS PAGE / MODAL OPEN LOGIC
+      const photosPageModal = document.getElementById('photosPageModal');
+      const closePhotosPageModal = document.getElementById('closePhotosPageModal');
+
+      function openPhotosModal() {
+        isModalGalleryExpanded = false; // Reset to 10 limit every time opened
+        renderPhotosPageModalGrid();
+        if (photosPageModal) {
+          photosPageModal.classList.remove('hidden');
+          photosPageModal.classList.add('flex');
+        }
+      }
+
+      document.getElementById('openPhotosPageBtnNav')?.addEventListener('click', openPhotosModal);
+      document.getElementById('openPhotosPageBtnMobile')?.addEventListener('click', openPhotosModal);
+
+      closePhotosPageModal?.addEventListener('click', () => {
+        if (photosPageModal) {
+          photosPageModal.classList.add('hidden');
+          photosPageModal.classList.remove('flex');
+        }
+      });
+
+      // STRICT ADMIN AUTHENTICATION LOGIC (ID: 12345, Password: pkrai1)
+      const openAdminBtn = document.getElementById('openAdminBtn');
+      const adminModal = document.getElementById('adminModal');
+      const closeAdminModal = document.getElementById('closeAdminModal');
+      const adminLoginForm = document.getElementById('adminLoginForm');
+      const adminManagerPanel = document.getElementById('adminManagerPanel');
+      const adminLoginSubmit = document.getElementById('adminLoginSubmit');
+      const adminLogoutBtn = document.getElementById('adminLogoutBtn');
+      const loginErrorMsg = document.getElementById('loginErrorMsg');
+      const addNewPhotoBtn = document.getElementById('addNewPhotoBtn');
+
+      let isAuth = false;
+
+      if (openAdminBtn && adminModal) {
+        openAdminBtn.addEventListener('click', () => {
+          adminModal.classList.remove('hidden');
+          adminModal.classList.add('flex');
+          
+          if (isAuth) {
+            adminLoginForm?.classList.add('hidden');
+            adminManagerPanel?.classList.remove('hidden');
+            renderAdminDeleteList();
+          } else {
+            adminLoginForm?.classList.remove('hidden');
+            adminManagerPanel?.classList.add('hidden');
+            loginErrorMsg?.classList.add('hidden');
+          }
+        });
+      }
+
+      closeAdminModal?.addEventListener('click', () => {
+        adminModal?.classList.add('hidden');
+        adminModal?.classList.remove('flex');
+      });
+
+      adminLoginSubmit?.addEventListener('click', () => {
+        const idVal = document.getElementById('adminIdInput')?.value.trim();
+        const passVal = document.getElementById('adminPassInput')?.value.trim();
+
+        if (idVal === "12345" && passVal === "pkrai1") {
+          isAuth = true;
+          loginErrorMsg?.classList.add('hidden');
+          adminLoginForm?.classList.add('hidden');
+          adminManagerPanel?.classList.remove('hidden');
+          renderCleanGallery();
+          renderPhotosPageModalGrid();
+          renderAdminDeleteList();
+          if (document.getElementById('adminIdInput')) document.getElementById('adminIdInput').value = '';
+          if (document.getElementById('adminPassInput')) document.getElementById('adminPassInput').value = '';
+        } else {
+          loginErrorMsg?.classList.remove('hidden');
+        }
+      });
+
+      adminLogoutBtn?.addEventListener('click', () => {
+        isAuth = false;
+        adminManagerPanel?.classList.add('hidden');
+        adminLoginForm?.classList.remove('hidden');
+        loginErrorMsg?.classList.add('hidden');
+      });
+
+      addNewPhotoBtn?.addEventListener('click', () => {
+        const title = document.getElementById('newPhotoTitle')?.value.trim();
+        const url = document.getElementById('newPhotoUrl')?.value.trim();
+
+        if (!title || !url) {
+          alert('कृपया शीर्षक और फोटो का लिंक (URL) दोनों भरें!');
+          return;
+        }
+
+        let photos = getStoredGalleryPhotos();
+        photos.unshift({ id: Date.now(), title, url });
+        saveGalleryPhotos(photos);
+        renderCleanGallery();
+        renderPhotosPageModalGrid();
+        renderAdminDeleteList();
+
+        if (document.getElementById('newPhotoTitle')) document.getElementById('newPhotoTitle').value = '';
+        if (document.getElementById('newPhotoUrl')) document.getElementById('newPhotoUrl').value = '';
+        alert('नई फोटो सफलतापूर्वक जोड़ दी गई है!');
+      });
+
+      // LOADER HANDLER FOR EXTERNAL LINKS
+      const globalLoader = document.getElementById('globalLoader');
+      const loaderText = document.getElementById('loaderText');
+
+      function showLoaderAndRedirect(targetUrl, text) {
+        if (loaderText) loaderText.innerText = text;
+        if (globalLoader) {
+          globalLoader.classList.remove('hidden');
+          globalLoader.classList.add('flex');
+        }
+        setTimeout(() => {
+          window.open(targetUrl, '_blank');
+          setTimeout(() => {
+            if (globalLoader) {
+              globalLoader.classList.add('hidden');
+              globalLoader.classList.remove('flex');
+            }
+          }, 1000);
+        }, 800);
+      }
+
+      document.querySelectorAll('.fb-external-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          showLoaderAndRedirect(link.getAttribute('href'), 'फेसबुक खोला जा रहा है...');
+        });
+      });
+
+      document.querySelectorAll('.yt-external-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          showLoaderAndRedirect(link.getAttribute('href'), 'यूट्यूब ऐप/पेज खोला जा रहा है...');
+        });
+      });
+
+      // MOBILE MENU LOGIC
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => mobileMenu?.classList.add('hidden'));
+      });
+
+      window.addEventListener('scroll', () => {
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+        }
+      }, { passive: true });
+
+      // MAIN CONTACT FORM HANDLER
+      const contactForm = document.getElementById('pkRaiContactForm');
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('userName').value.trim();
+          const phone = document.getElementById('userPhone').value.trim();
+          const address = document.getElementById('userAddress').value.trim();
+          const problem = document.getElementById('userProblem').value.trim();
+
+          const emailTarget = "drraipk@gmail.com";
+          const subject = encodeURIComponent(`[जन-सुनवाई पोर्टल] समस्या/सुझाव: ${name}`);
+          const body = encodeURIComponent(
+            `आदरणीय डॉ. पी.के. राय जी,\n\n` +
+            `नाम: ${name}\n` +
+            `मोबाइल नंबर: ${phone}\n` +
+            `पता: ${address}\n\n` +
+            `समस्या / सुझाव:\n${problem}\n\n` +
+            `धन्यवाद,\n${name}`
+          );
+          window.location.href = `mailto:${emailTarget}?subject=${subject}&body=${body}`;
+        });
+      }
+
+      // LANGUAGE SWITCHER
+      let currentLang = 'hi';
+      const langToggleDesktop = document.getElementById('langToggle');
+      const langToggleMobile = document.getElementById('langToggleMobile');
+      const langLabel = document.getElementById('langLabel');
+      const langLabelMobile = document.getElementById('langLabelMobile');
+
+      function switchLanguage() {
+        currentLang = currentLang === 'hi' ? 'en' : 'hi';
+        const nextLangText = currentLang === 'hi' ? 'English' : 'हिंदी';
+        if (langLabel) langLabel.innerText = nextLangText;
+        if (langLabelMobile) langLabelMobile.innerText = nextLangText;
+
+        document.querySelectorAll('[data-hi][data-en]').forEach(el => {
+          el.innerHTML = el.getAttribute(`data-${currentLang}`);
+        });
+      }
+
+      if (langToggleDesktop) langToggleDesktop.addEventListener('click', switchLanguage);
+      if (langToggleMobile) langToggleMobile.addEventListener('click', switchLanguage);
+
+    });
+  </script>
+</body>
+</html>
